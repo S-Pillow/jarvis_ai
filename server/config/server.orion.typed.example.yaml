@@ -1,0 +1,31 @@
+# ORION P4-02B2 typed-first HUD configuration.
+#
+# Secrets are not stored here.  API_SERVER_KEY and optional JARVIS_HUD_TOKEN
+# are supplied through the server environment / ~/.hermes/.env.
+#
+# Runtime assumption:
+# - this HUD server joins Docker network `orion-control-net`;
+# - accepted COMPANION core is reachable there as `orion-iai-m5-c:8642`;
+# - the HUD container publishes its port to Windows loopback only.
+
+hermes:
+  base_url: http://orion-iai-m5-c:8642
+  api_key_env: API_SERVER_KEY
+  conversation: orion-main
+  session_key: orion:user:main
+  timeout: 240
+
+server:
+  host: 0.0.0.0
+  port: 8765
+
+security:
+  # Existing upstream-compatible env name.  Leave unset only when the
+  # deployment is strictly loopback-only and the operator intentionally
+  # chooses no additional HUD token.
+  hud_token_env: JARVIS_HUD_TOKEN
+  extra_origin_hosts: []
+
+usage:
+  llm_cost_per_mtok_input: 0
+  llm_cost_per_mtok_output: 0
